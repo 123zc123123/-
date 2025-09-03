@@ -1,0 +1,63 @@
+# Stage 1 训练配置文件
+# 用于预训练SDM中的自注意力层进行风格迁移
+
+# 预训练模型路径
+pretrained_model_path: "./ckpt/stable-diffusion-v1-5/"
+
+# 日志输出目录
+logdir: "./stage1_log/"
+
+# 验证样本记录器配置
+validation_sample_logger:
+    # 推理步数，控制生成质量
+    num_inference_steps: 40
+    # 引导尺度，控制生成图像对提示的遵循程度
+    guidance_scale: 7
+
+# 梯度累积步数，用于模拟更大的batch size
+gradient_accumulation_steps: 10
+
+# 训练批次大小
+train_batch_size: 12
+
+# 总训练步数
+train_steps: 15000
+
+# 验证间隔步数
+validation_steps: 500
+
+# 检查点保存间隔步数
+checkpointing_steps: 5000
+
+# 随机种子，确保结果可复现
+seed: 6666
+
+# 混合精度训练类型
+mixed_precision: 'fp16'
+
+# 学习率
+learning_rate: 1e-5
+
+# 验证批次大小
+val_batch_size: 1
+
+# 是否根据batch size缩放学习率
+scale_lr: false
+
+# 学习率调度器类型
+lr_scheduler: constant
+
+# 学习率预热步数
+lr_warmup_steps: 0
+
+# 是否使用8位Adam优化器（节省内存）
+use_8bit_adam: true
+
+# Adam优化器参数
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_weight_decay: 0.01
+adam_epsilon: 1.0e-08
+
+# 梯度裁剪的最大范数
+max_grad_norm: 1.0

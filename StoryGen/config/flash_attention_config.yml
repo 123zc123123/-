@@ -1,0 +1,26 @@
+# FlashAttention2 配置文件
+# 用于控制FlashAttention2的使用和性能优化
+
+# 是否启用FlashAttention2
+use_flash_attention: true
+
+# FlashAttention2版本
+flash_attention_version: "2.3.3"
+
+# 内存优化设置
+enable_memory_efficient_attention: true
+
+# 是否启用xformers内存高效注意力（与FlashAttention2互斥）
+enable_xformers_memory_efficient_attention: false  # 使用FlashAttention2时设为false
+
+# FlashAttention2训练设置
+flash_attention_dropout: 0.0
+
+# FlashAttention2 softmax缩放因子（null表示使用默认值1/sqrt(d_k)）
+flash_attention_softmax_scale: null  # 将使用默认缩放因子
+
+# 性能监控设置
+enable_attention_profiling: false
+
+# 是否记录注意力内存使用情况
+log_attention_memory_usage: true
